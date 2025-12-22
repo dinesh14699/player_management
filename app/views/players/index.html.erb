@@ -1,0 +1,27 @@
+<h1>Players List</h1>
+
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Rank</th>
+    <th>Name</th>
+    <th>Wins</th>
+    <th>Losses</th>
+    <th>Action</th>
+  </tr>
+
+  <% @players.each_with_index do |player, index| %>
+    <tr>
+      <td><%= index + 1 %></td>
+      <td><%= player.name %></td>
+      <td><%= player.wins %></td>
+      <td><%= player.losses %></td>
+      <td>
+        <%= button_to "Remove", player_path(player), method: :delete %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<br>
+<%= link_to "Add Player", new_player_path %> |
+<%= link_to "Record Match", new_match_path %>

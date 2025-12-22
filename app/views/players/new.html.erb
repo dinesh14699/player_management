@@ -1,0 +1,18 @@
+<h1>Add Player</h1>
+
+<%= form_with model: @player do |f| %>
+  <p>
+    <%= f.label :name %><br>
+    <%= f.text_field :name %>
+  </p>
+
+  <%= f.submit "Create Player" %>
+<% end %>
+
+<% if @player.errors.any? %>
+  <ul>
+    <% @player.errors.full_messages.each do |msg| %>
+      <li><%= msg %></li>
+    <% end %>
+  </ul>
+<% end %>

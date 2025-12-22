@@ -1,0 +1,30 @@
+<h1>Record Match</h1>
+
+<% if @match.errors.any? %>
+  <div style="color: red;">
+    <ul>
+      <% @match.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @match do |f| %>
+  <p>
+    Player A:
+    <%= f.collection_select :player_a_id, @players, :id, :name %>
+  </p>
+
+  <p>
+    Player B:
+    <%= f.collection_select :player_b_id, @players, :id, :name %>
+  </p>
+
+  <p>
+    Result:
+    <%= f.select :result, Match.results.keys.map { |r| [r.humanize, r] } %>
+  </p>
+
+  <%= f.submit "Save Match" %>
+<% end %>
